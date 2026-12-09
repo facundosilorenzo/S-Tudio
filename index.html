@@ -624,7 +624,7 @@ const ASIGNATURAS = [
    «examen»: fecha 'AAAA-MM-DD', o null mientras no se sepa. */
 const SEGUNDO = [
   {id:'financiacion2', cod:'FIN', nombre:'Financiación Internacional',          examen:null, entran:[8,9,10,11,12]},
-  {id:'logistica2',    cod:'LOG', nombre:'Logística de Almacenamiento',         examen:null, entran:[9,10,11,12,13,14]},
+  {id:'logistica2',    cod:'LOG', nombre:'Logística de Almacenamiento',         examen:null, entran:[9,10,12,13,14]},
   {id:'ingles2',       cod:'ENG', nombre:'Inglés',                              examen:null, entran:[8,9,10,11,12,13,14]},
   {id:'sistemas2',     cod:'SIM', nombre:'Sistemas de Información de Mercados', examen:null, entran:[8,9,10,11,12,13,14]},
   {id:'gestion2',      cod:'GEF', nombre:'Gestión Económica y Financiera',      examen:null, entran:[8,10,11,12,13]},
@@ -636,7 +636,7 @@ const SEGUNDO = [
    «temas»: los que pasan (salen del 2.º con todo su contenido y entran en el simulacro del 3.º). */
 const TERCERO = [
   {id:'financiacion3', cod:'FIN', nombre:'Financiación Internacional',     examen:null, desde:'financiacion2', temas:[13,14]},
-  {id:'logistica3',    cod:'LOG', nombre:'Logística de Almacenamiento',    examen:null, desde:'logistica2',    temas:[15]},
+  {id:'logistica3',    cod:'LOG', nombre:'Logística de Almacenamiento',    examen:null, desde:'logistica2',    temas:[11,15]},
   {id:'gestion3',      cod:'GEF', nombre:'Gestión Económica y Financiera', examen:null, desde:'gestion2',      temas:[14]},
   {id:'comercio3',     cod:'CDI', nombre:'Comercio Digital Internacional', examen:null, desde:'comercio2',     temas:[11,12,13,14]},
 ];
