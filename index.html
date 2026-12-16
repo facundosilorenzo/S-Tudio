@@ -8348,6 +8348,123 @@ ejercicios: [
 
 ]
 });
+/* Logística de Almacenamiento (2.º trimestre): qué entra en el examen y de qué forma (test, desarrollo o práctica), según la profesora (16-12-2026) */
+(function(){
+const d=DATA.logistica2; if(!d) return;
+const PLAN={
+9:{
+ examen:["Práctica: caso práctico de periodo medio de maduración económico y financiero","Test: los conceptos teóricos del ejercicio (margen comercial, rotación, PMM y sus siglas: PMA, PMF, PMV, PMC, PMS, PMP)","Test: apartado 7, control de stocks y reposición (revisión continua y periódica)","No entra: el modelo de Wilson (VOP, punto de pedido) ni el resto del tema a partir del apartado 5, salvo el apartado 7"],
+ fueraTest:[8,9,10,11,12,13,14],
+ test:[
+  {p:"En el PMM de una empresa industrial, ¿qué significan las siglas PMA?", o:["Periodo medio de almacenamiento de materias primas","Periodo medio de amortización","Plazo mínimo de abastecimiento","Precio medio de adquisición"], c:0, e:"Días desde que se compra la MP al proveedor hasta que sale del almacén hacia producción."},
+  {p:"¿Qué significan las siglas PMF?", o:["Periodo medio de fabricación","Periodo medio financiero","Precio medio de fabricación","Plazo medio de facturación"], c:0, e:"Los días que dura el ciclo de producción."},
+  {p:"¿Qué significan las siglas PMV?", o:["Periodo medio de venta de productos terminados","Precio medio de venta","Periodo medio de valoración","Plazo medio de vencimiento"], c:0, e:"Días desde que el producto terminado está disponible hasta que se vende."},
+  {p:"¿Qué significan las siglas PMC?", o:["Periodo medio de cobro a clientes","Periodo medio de compra","Precio medio de coste","Periodo medio de control"], c:0, e:"Días desde la venta hasta que se cobra."},
+  {p:"En una empresa de servicios, PMS significa…", o:["Periodo medio de prestación del servicio","Periodo medio de suministro","Precio medio del servicio","Periodo medio de stock"], c:0, e:"Días desde que se contrata el servicio hasta que se termina de prestar."},
+  {p:"En el cálculo del PMM financiero, PMP significa…", o:["Periodo medio de pago a proveedores","Precio medio ponderado","Periodo medio de producción","Plazo medio de pedido"], c:0, e:"Ojo: en el tema 14, PMP es el precio medio ponderado. Aquí es el periodo medio de pago a proveedores."},
+  {p:"El periodo medio de pago a proveedores (PMP) es…", o:["Los días desde que se compra la materia prima hasta que se paga al proveedor","Los días desde que se vende hasta que se cobra","Los días que dura la fabricación","Las veces que rota el stock"], c:0, e:"Se resta al PMM económico para obtener el financiero."},
+  {p:"El PMM financiero es…", o:["Los días que la empresa necesita financiación porque aún no ha cobrado","Los días que dura el ciclo de explotación","Las veces que se renueva el stock en un año","El margen comercial expresado en días"], c:0, e:"PMMF = PMME − PMP."},
+  {p:"La financiación propia que cubre el PMM financiero procede de…", o:["El fondo de maniobra o las reservas","Deudas a corto plazo con bancos","Los clientes","Los proveedores"], c:0, e:"La ajena son deudas a corto plazo con entidades financieras."},
+  {p:"Resultado del periodo =", o:["Margen comercial − gastos de administración","Precio de venta − gastos de venta","Ventas netas − compras","Margen comercial + gastos de administración"], c:0, e:"Primero se calcula el margen comercial y después se restan los gastos de administración."},
+  {p:"Margen comercial =", o:["Precio de venta − gastos de venta","Resultado − gastos de administración","Ventas netas ÷ stock medio","Compras − existencias finales"], c:0, e:"Si el producto es fabricado, se usa el margen industrial."},
+  {p:"Si el producto ha sido fabricado por la empresa, el margen comercial se calcula con…", o:["El margen industrial (ventas netas − costes de producción)","El periodo medio de fabricación","La rotación de productos en curso","El precio medio ponderado"], c:0, e:"En lugar del precio de venta del producto."},
+  {p:"La rotación de stocks es…", o:["El número de veces que se renuevan las existencias en un periodo","Los días que tarda en cobrarse una venta","El tiempo entre dos pedidos","La diferencia entre existencias iniciales y finales"], c:0, e:"R = flujo de salidas de la fase ÷ stock medio de la fase."},
+  {p:"Una vez calculada la rotación de una fase, su periodo medio en días es…", o:["365 ÷ rotación","Rotación × 365","Rotación ÷ 365","Stock medio ÷ 365"], c:0, e:"Por ejemplo, PMA = 365 ÷ RMP."},
+  {p:"El stock medio de una fase se calcula…", o:["(Existencias iniciales + existencias finales) ÷ 2","Existencias iniciales − existencias finales","Compras ÷ 2","Existencias finales × 365"], c:0, e:"Es el denominador de todas las rotaciones."},
+  {p:"La rotación de productos en curso se calcula…", o:["Coste de producción ÷ stock medio de productos en curso","Ventas netas ÷ saldo medio de clientes","Consumo de MP ÷ stock medio de MP","Ventas a coste ÷ stock medio de PT"], c:0, e:"Coste de producción = consumo de MP + gastos de fabricación."},
+  {p:"La rotación de productos terminados se calcula…", o:["Ventas a coste de producción ÷ stock medio de productos terminados","Coste de producción ÷ stock medio de PC","Ventas netas ÷ saldo medio de clientes","Compras ÷ stock medio de MP"], c:0, e:"Ventas a coste = coste de producción + Ei de PT − Ef de PT."},
+  {p:"El coste de producción que se usa en la rotación de productos en curso es…", o:["Consumo de MP + gastos de fabricación","Compras de MP + ventas","Ventas netas − gastos de venta","Existencias finales de PT"], c:0, e:"Es el numerador de la RPC."},
+  {p:"Si la rotación de clientes es 10 veces al año, el PMC es…", o:["36,5 días","10 días","3.650 días","3,65 días"], c:0, e:"365 ÷ 10 = 36,5 días."},
+  {p:"Una empresa comercial tiene PMA = 30 días y PMC = 45 días. Su PMM económico es…", o:["75 días","15 días","45 días","30 días"], c:0, e:"Comercial: PMA + PMC."},
+  {p:"Bodegas RIO tiene un PMM económico de 45,10 días y paga a sus proveedores a 30 días. Su PMM financiero es…", o:["15,10 días","75,10 días","45,10 días","30 días"], c:0, e:"PMMF = 45,10 − 30 = 15,10 días."},
+  {p:"Los sistemas de revisión continua también se llaman…", o:["Inventarios gestionados por la cantidad","Inventarios gestionados por el tiempo","Inventarios anuales","Sistemas de valoración"], c:0, e:"Los de revisión periódica son los gestionados por el tiempo."},
+  {p:"En un sistema de revisión continua, el pedido se lanza cuando…", o:["Se alcanza el punto de pedido","Llega el periodo de revisión","Se acaba el año","El stock llega a cero"], c:0, e:"Se controla el stock en cada entrada y salida."},
+  {p:"¿Cuál de estos NO es un sistema de revisión continua?", o:["El de revisión por periodo fijo","El doble contenedor","El uno por uno","El Kanban"], c:0, e:"Uno por uno, doble contenedor, nivel físico y Kanban son de revisión continua."},
+  {p:"En los sistemas de revisión periódica, el periodo fijo entre revisiones se llama…", o:["Tiempo de revisión","Punto de pedido","Plazo de entrega","Nivel objetivo"], c:0, e:"Al llegar, se pide lo necesario para alcanzar el nivel objetivo o máximo."},
+  {p:"Los sistemas de revisión periódica también se conocen como…", o:["Inventarios gestionados por el tiempo","Inventarios gestionados por la cantidad","Sistemas Kanban","Sistemas de doble contenedor"], c:0, e:"Tiempo fijo y cantidad variable."}
+ ],
+ desExist:[0],
+ des:[],
+ praExist:[3,4],
+ pra:[
+  {p:"<b>Caso práctico.</b> Una empresa industrial tiene estos datos del año. <b>Materias primas</b>: existencias iniciales 30.000 €, compras 750.000 €, existencias finales 50.000 €. <b>Productos en curso</b>: existencias iniciales 100.000 €, existencias finales 119.000 €, gastos de fabricación 365.000 €. <b>Productos terminados</b>: existencias iniciales 120.000 €, existencias finales 102.500 €. <b>Clientes</b>: saldo inicial 200.000 €, saldo final 238.000 €, ventas netas 2.190.000 €. Paga a sus proveedores a 60 días. Calcula el PMM económico y el PMM financiero (da el financiero).", r:69.5, dec:2, u:"días", tol:0.1, pasos:["<b>PMA</b>: consumo de MP = 750.000 + 30.000 − 50.000 = 730.000 €. Stock medio = (30.000 + 50.000) ÷ 2 = 40.000 €. RMP = 730.000 ÷ 40.000 = 18,25 veces. PMA = 365 ÷ 18,25 = <b>20 días</b>.","<b>PMF</b>: coste de producción = 730.000 + 365.000 = 1.095.000 €. Stock medio de PC = (100.000 + 119.000) ÷ 2 = 109.500 €. RPC = 10 veces. PMF = 365 ÷ 10 = <b>36,5 días</b>.","<b>PMV</b>: ventas a coste = 1.095.000 + 120.000 − 102.500 = 1.112.500 €. Stock medio de PT = (120.000 + 102.500) ÷ 2 = 111.250 €. RPT = 10 veces. PMV = <b>36,5 días</b>.","<b>PMC</b>: saldo medio de clientes = (200.000 + 238.000) ÷ 2 = 219.000 €. RC = 2.190.000 ÷ 219.000 = 10 veces. PMC = <b>36,5 días</b>.","<b>PMM económico</b> = 20 + 36,5 + 36,5 + 36,5 = <b>129,5 días</b>.","<b>PMM financiero</b> = PMME − PMP = 129,5 − 60 = <b>69,5 días</b>."]},
+  {p:"<b>Caso práctico.</b> Una tienda (empresa comercial) tiene: <b>mercaderías</b> con existencias iniciales de 20.000 €, compras de 260.000 € y existencias finales de 30.000 €; <b>clientes</b> con saldo inicial de 45.000 €, saldo final de 35.000 € y ventas netas de 400.000 €. Paga a sus proveedores a 30 días. Calcula el PMM económico y el financiero (da el financiero).", r:43, dec:2, u:"días", tol:0.1, pasos:["Empresa comercial: solo dos subperiodos, <b>PMA y PMC</b>.","<b>PMA</b>: consumo = 260.000 + 20.000 − 30.000 = 250.000 €. Stock medio = (20.000 + 30.000) ÷ 2 = 25.000 €. Rotación = 10 veces. PMA = 365 ÷ 10 = <b>36,5 días</b>.","<b>PMC</b>: saldo medio = (45.000 + 35.000) ÷ 2 = 40.000 €. RC = 400.000 ÷ 40.000 = 10 veces. PMC = <b>36,5 días</b>.","<b>PMM económico</b> = 36,5 + 36,5 = <b>73 días</b>.","<b>PMM financiero</b> = 73 − 30 = <b>43 días</b>."]},
+  {p:"<b>Caso práctico (Bodegas RIO).</b> Materias primas: Ei 36.000 €, compras 4.799.100 €, Ef 42.000 €. Productos en curso: Ei 150.000 €, Ef 186.000 €, gastos de fabricación 1.122.900 €. Productos terminados: Ei 136.500 €, Ef 170.000 €. Clientes: saldo inicial 780.000 €, saldo final 670.000 €, ventas netas 11.890.000 €. La bodega paga a sus proveedores a 30 días. Calcula el PMM económico y el financiero (da el financiero).", r:15.10, dec:2, u:"días", tol:0.05, pasos:["RMP = 4.793.100 ÷ 39.000 = 122,9 veces → <b>PMA = 2,97 días</b>.","Coste de producción = 4.793.100 + 1.122.900 = 5.916.000 €. RPC = 5.916.000 ÷ 168.000 = 35,21 veces → <b>PMF = 10,37 días</b>.","Ventas a coste = 5.916.000 + 136.500 − 170.000 = 5.882.500 €. RPT = 5.882.500 ÷ 153.250 = 38,38 veces → <b>PMV = 9,51 días</b>.","RC = 11.890.000 ÷ 725.000 = 16,4 veces → <b>PMC = 22,26 días</b>.","<b>PMM económico</b> = 2,97 + 10,37 + 9,51 + 22,26 = <b>45,10 días</b>.","<b>PMM financiero</b> = 45,10 − 30 = <b>15,10 días</b>."]}
+ ]
+},
+10:{
+ examen:["Test: el presupuesto de pedido","Test: el pedido y sus tipos, en general","Test: la definición de albarán","Test: recepción y registro de mercancías"],
+ test:[
+  {p:"El presupuesto de pedido lo emite…", o:["El proveedor (vendedor)","El cliente (comprador)","El transportista","El almacén del cliente"], c:0, e:"Es una oferta formal del proveedor, no vinculante."},
+  {p:"¿Qué es el albarán?", o:["El documento del proveedor que acompaña a la mercancía y demuestra que se ha entregado","La orden de compra del cliente","El documento de cobro","Una oferta no vinculante"], c:0, e:"Una vez firmado el recibí, el vendedor emite la factura."},
+  {p:"Según el compromiso que adquieren comprador y vendedor, los pedidos pueden ser…", o:["En firme o condicionales","Normales, programados o abiertos","Ordinarios o extraordinarios","De reposición o de servicio"], c:0, e:"Normal, programado y abierto es según la forma de solicitud."},
+  {p:"Un pedido para atender una necesidad puntual es un pedido…", o:["Normal","Programado","Abierto","Condicional"], c:0, e:"Clasificación según la forma de solicitud."},
+  {p:"Un pedido para arreglar la cubierta de la nave es, según su destino…", o:["De servicio u obra","De reposición","Programado","En firme"], c:0, e:"Destino: habitual, extraordinario, de reposición o de servicio u obra."},
+  {p:"En la hoja de recepción se anotan las cantidades…", o:["Recibidas, solicitadas y pendientes de servir","Vendidas y cobradas","Facturadas y pagadas","Devueltas y destruidas"], c:0, e:"Junto con el nº de pedido, el nº de albarán, el almacén de destino y el código y descripción."},
+  {p:"Si la mercancía recibida es conforme…", o:["Se acepta y se almacena, acondicionándola si hace falta","Se devuelve al proveedor","Se avisa a contabilidad para anular el pedido","Se deja en el muelle sin registrar"], c:0, e:"Si no es conforme, se avisa a compras y contabilidad para la devolución."}
+ ],
+ des:[], pra:[]
+},
+12:{
+ examen:["Test: todo el tema"],
+ des:[], pra:[]
+},
+13:{
+ examen:["Test (seguro): la Norma ISO 780:1999","Test: el resto del tema (símbolos de manipulación, de mercancías peligrosas y recomendaciones para envases y embalajes)","No entra: el apartado 6, sistemas de identificación por radiofrecuencia (RFID)"],
+ fueraTest:[12,13,14,15],
+ test:[
+  {p:"¿Sobre qué soporte se colocan los símbolos de la ISO 780?", o:["En una etiqueta o impresos directamente sobre el embalaje","Solo en el albarán","Solo en la factura","En el código de barras"], c:0, e:"Etiqueta o plantilla sobre el propio embalaje."},
+  {p:"¿Por qué los símbolos de manipulación no deben ser rojos ni naranjas?", o:["Porque se confundirían con los de mercancías peligrosas","Porque se borran con la luz","Porque son más caros de imprimir","Porque lo prohíbe la Ley 11/1997"], c:0, e:"Se usan en negro."},
+  {p:"El símbolo «este lado hacia arriba» indica…", o:["La posición correcta en la que hay que mantener el bulto","Que el contenido es frágil","Que no se puede apilar","El centro de gravedad"], c:0, e:"Si va junto a «frágil», se coloca más a la izquierda."},
+  {p:"El símbolo «no apilar más de X bultos» indica…", o:["El número máximo de paquetes que soporta encima","Que no se puede apilar nada encima","El peso del bulto","El número de unidades que contiene"], c:0, e:"El de «no apilamiento» no admite ninguno."},
+  {p:"Una sustancia que puede arder fácilmente lleva el símbolo de peligro por…", o:["Inflamación","Corrosión","Radiactividad","Toxicidad"], c:0, e:"Los comburentes llevan el de combustión."},
+  {p:"¿Cuál de estas es una recomendación para los embalajes?", o:["Que el código, las etiquetas de expedición y los símbolos sean visibles","Que no lleven ningún símbolo","Que sean lo más pesados posible","Que no se puedan abrir"], c:0, e:"Además: proteger, mantener agrupado, ser estable, fácil de abrir y ergonómico."}
+ ],
+ des:[], pra:[]
+},
+14:{
+ examen:["Qué es el control de existencias, sus diferencias y dónde se realiza (inventario permanente, ficha de almacén)","La ficha de control de existencias y su contenido mínimo","Coste de adquisición con gastos comunes (práctica)","Métodos de valoración de existencias y salidas: PMP y FIFO","Métodos prohibidos desde 2008: LIFO y HIFO","No entra: el coste de producción"],
+ fueraTest:[6,7,8],
+ test:[
+  {p:"Hoy en día, las anotaciones del control de existencias se hacen normalmente…", o:["Con medios informáticos: terminales, escáneres y lectores de código de barras","Solo a mano en papel","Una vez al año","En la aduana"], c:0, e:"Así se conoce en todo momento el stock de cada artículo."},
+  {p:"La ficha de control de existencias se hace…", o:["Una para cada artículo o referencia","Una para todo el almacén","Una por proveedor","Una por cliente"], c:0, e:"Registra cada operación a la que está sujeto el artículo."},
+  {p:"¿Cuál NO forma parte del contenido mínimo de la ficha de control de existencias?", o:["El margen comercial del producto","El método de valoración utilizado","La fecha y la operación","Cantidades, precio e importe de entradas, salidas y existencias"], c:0, e:"También lleva los datos del producto."},
+  {p:"La ficha de control de existencias registra las entradas y salidas…", o:["En unidades físicas y en valor monetario","Solo en unidades","Solo en euros","Solo las salidas"], c:0, e:"Siguiendo las normas del PGC."},
+  {p:"¿Tiene un formato estándar la ficha de almacén?", o:["No: cada empresa la adapta, pero con un contenido mínimo","Sí, la fija el PGC","Sí, la fija Hacienda","Sí, es igual que el albarán"], c:0, e:"Igual que el presupuesto, el pedido o el albarán."},
+  {p:"En el coste de adquisición, los gastos comunes a varios productos (transporte, seguro, envases) se reparten…", o:["Con un coeficiente: gasto total ÷ unidades totales × unidades de cada producto","A partes iguales entre los productos","Solo al producto más caro","No se reparten: se restan"], c:0, e:"Así lo resuelve el caso de Bodegas RIO (22.000 unidades en total)."},
+  {p:"Bodegas RIO compra 22.000 unidades en total y paga 820 € de transporte común. ¿Qué parte corresponde a 8.000 tapones?", o:["298,18 €","820 €","273,33 €","37,27 €"], c:0, e:"820 ÷ 22.000 × 8.000 = 298,18 €."},
+  {p:"En el coste de adquisición, los descuentos del proveedor…", o:["Se restan del importe facturado","Se suman","No se tienen en cuenta","Se reparten como gastos comunes"], c:0, e:"Los gastos inherentes a la compra se suman."},
+  {p:"9.000 botellas a 2,50 € con un 5 % de descuento y 1.002,27 € de gastos comunes asignados. Coste de adquisición unitario:", o:["2,49 €","2,50 €","2,38 €","2,61 €"], c:0, e:"(22.500 − 1.125 + 1.002,27) ÷ 9.000 = 2,49 €."},
+  {p:"¿Qué significan las siglas FIFO?", o:["First in, first out: el primero en entrar es el primero en salir","Final in, first out","Fixed input, fixed output","First in, final out"], c:0, e:"En castellano, PEPS."},
+  {p:"En el tema 14, las siglas PMP significan…", o:["Precio medio ponderado","Periodo medio de pago","Periodo medio de producción","Precio mínimo de pedido"], c:0, e:"En el tema 9, PMP es el periodo medio de pago a proveedores."},
+  {p:"El método LIFO consistía en que…", o:["El último en entrar es el primero en salir","El primero en entrar es el primero en salir","Sale primero lo de coste más alto","Se usa la media ponderada"], c:0, e:"Last in, first out. Prohibido desde 2008."},
+  {p:"El método HIFO valoraba las salidas…", o:["Al coste más alto","Al coste más bajo","A la media ponderada","Por orden de entrada"], c:0, e:"High in, first out. Prohibido desde 2008: sobrevaloraba el almacén."},
+  {p:"¿Qué métodos de valoración están prohibidos por el PGC desde 2008?", o:["LIFO y HIFO","PMP y FIFO","Solo FIFO","Solo PMP"], c:0, e:"LIFO infravaloraba el almacén y HIFO lo sobrevaloraba."},
+  {p:"Una empresa de yogures elegiría como método de valoración…", o:["FIFO","LIFO","HIFO","Ninguno"], c:0, e:"Perecederos: las salidas siguen el orden de entrada."}
+ ],
+ des:[
+  {p:"¿Qué es el control de existencias y dónde se realiza? Explica la ficha de control de existencias.", r:"El <b>control de existencias</b> consiste en llevar un registro <b>constante</b> de los productos del almacén. Se realiza a través del <b>inventario permanente o contable</b>, en el que se anotan <b>todos los movimientos</b> (entradas y salidas) en una <b>ficha para cada artículo o referencia</b>; hoy normalmente con <b>medios informáticos</b> (terminales, escáneres, lectores de código de barras). La <b>ficha de control de existencias o ficha de almacén</b> es un <b>documento interno</b> que registra entradas y salidas en <b>unidades físicas y en valor</b> según el <b>PGC</b>. No tiene formato estándar, pero debe incluir: datos del producto, método de valoración, fecha, operación y cantidades, precio e importe de entradas, salidas y existencias.", k:["registro constante del almacén","inventario permanente o contable","una ficha por artículo","medios informáticos","documento interno","unidades y valor, PGC","contenido mínimo"]},
+  {p:"Explica los métodos de valoración de existencias y salidas que admite el PGC y los que están prohibidos desde 2008.", r:"Las salidas se valoran al coste histórico por el que entraron; como no siempre entran al mismo precio, el PGC fija dos métodos. El <b>PMP</b> (precio medio ponderado) valora con la <b>media de las existencias iniciales y las entradas ponderada por cantidades</b>: valoración homogénea; es el método <b>general y preferente</b> porque estabiliza los precios. El <b>FIFO</b> (primero en entrar, primero en salir) valora las salidas al coste de las <b>primeras unidades que entraron</b> y sigue el movimiento físico; se <b>acepta</b> cuando la empresa lo considera más adecuado (perecederos, moda). Hay que usar siempre el <b>mismo criterio</b> para existencias de la misma naturaleza (<b>uniformidad</b>). <b>Prohibidos desde 2008</b>: el <b>LIFO</b> (último en entrar, primero en salir), que dejaba el almacén <b>infravalorado</b>, y el <b>HIFO</b> (sale primero lo de coste más alto), que lo dejaba <b>sobrevalorado</b>.", k:["PMP: media ponderada, preferente","FIFO: primeras en entrar, aceptado","perecederos y moda","uniformidad","LIFO: infravalorado","HIFO: sobrevalorado","prohibidos desde 2008"]},
+  {p:"¿Qué es el coste de adquisición y cómo se reparten los gastos comunes a varios productos?", r:"Es el valor por el que entran en el almacén los productos comprados que <b>no se transforman</b>: <b>importe facturado por el proveedor − descuentos + gastos inherentes a la compra</b> (transporte, seguro, envases…). Cuando un gasto es <b>común a varios productos</b>, se calcula un <b>coeficiente</b> = gasto total ÷ unidades totales compradas, y se multiplica por las unidades de cada producto. Sumando todo y dividiendo entre las unidades se obtiene el <b>coste de adquisición unitario</b>.", k:["productos que no se transforman","facturado − descuentos + gastos","coeficiente = gasto ÷ unidades totales","× unidades de cada producto","÷ unidades = coste unitario"]}
+ ],
+ praExist:[0,2],
+ pra:[
+  {p:"<b>Caso práctico (Bodegas RIO).</b> Compra 8.000 tapones a 1,05 € (−10 %), 9.000 botellas de vidrio a 2,50 € (−5 %) y 5.000 etiquetas a 0,60 € (−8 %). Gastos comunes que se reparten según las unidades: transporte 820 €, seguro 980 € y envases 650 €. Calcula el coste de adquisición unitario de cada producto (da el de la <b>botella</b>).", r:2.49, dec:2, u:"€", tol:0.01, pasos:["Unidades totales: 8.000 + 9.000 + 5.000 = 22.000. Coeficientes: transporte 820 ÷ 22.000 = 0,037 €; seguro 980 ÷ 22.000 = 0,045 €; envases 650 ÷ 22.000 = 0,030 €.","<b>Tapón</b>: 8.400 − 840 + 298,18 + 356,36 + 236,36 = 8.450,91 € ÷ 8.000 = <b>1,06 €</b>.","<b>Botella</b>: 22.500 − 1.125 + 335,45 + 400,91 + 265,91 = 22.377,27 € ÷ 9.000 = <b>2,49 €</b>.","<b>Etiqueta</b>: 3.000 − 240 + 186,36 + 222,73 + 147,73 = 3.316,82 € ÷ 5.000 = <b>0,66 €</b>."]},
+  {p:"<b>Caso práctico.</b> Una empresa compra 4.000 cajas a 2 €/ud con un 10 % de descuento y 6.000 bolsas a 0,50 €/ud con un 5 % de descuento. Los gastos comunes son 400 € de transporte y 600 € de seguro, que se reparten según las unidades. Calcula el coste de adquisición unitario de las <b>cajas</b>.", r:1.9, dec:2, u:"€", tol:0.01, pasos:["Unidades totales: 4.000 + 6.000 = 10.000. Coeficiente de gastos comunes = (400 + 600) ÷ 10.000 = 0,10 €/ud.","Cajas: facturado 4.000 × 2 = 8.000 €; descuento 800 € → 7.200 €.","Gastos comunes de las cajas: 0,10 × 4.000 = 400 €.","Total: 7.600 € ÷ 4.000 = <b>1,90 €/ud</b>.","(Bolsas: 3.000 − 150 + 600 = 3.450 € ÷ 6.000 = 0,575 €/ud)."]}
+ ]
+}
+};
+for(const n in PLAN){ const t=d.temas.find(x=>x.n==n); if(!t) continue; const p=PLAN[n];
+  t.examen=p.examen;
+  (p.fueraTest||[]).forEach(i=>{ if(t.test[i]) t.test[i]={...t.test[i], sim:0}; });
+  if(p.test) t.test.push(...p.test);
+  const desEx=(p.desExist||[]).map(i=>t.cortas?.[i]).filter(Boolean);
+  const praEx=(p.praExist||[]).map(i=>t.ejercicios?.[i]).filter(Boolean);
+  t.simCortas=desEx.concat(p.des||[]); t.simEj=praEx.concat(p.pra||[]);
+  if(p.des?.length) t.cortas=(t.cortas||[]).concat(p.des);
+  if(p.pra?.length) t.ejercicios=(t.ejercicios||[]).concat(p.pra);
+}
+})();
 ESTUDIO.registrar({
 id: "ingles2",
 simulacro: {n: 30, min: 30, formato: {mix: true}},
