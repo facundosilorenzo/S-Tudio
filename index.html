@@ -370,9 +370,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,tr.go:focus-visible,tex
 .board-head{height:26px;margin-bottom:22px;flex-wrap:nowrap;align-items:center}
 .board-head::after{content:"";position:absolute;left:22px;right:22px;top:var(--notch);border-top:2px dashed rgb(255 255 255 / .1)}
 .board-head h2{font-family:var(--f-mono);font-weight:600;font-size:.82rem;letter-spacing:.16em;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.board-head h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--flap-ink);box-shadow:0 0 0 4px color-mix(in oklab, var(--flap-ink) 22%, transparent);animation:beacon 2.4s ease-in-out infinite}
+.board-head h2{position:relative}
+.board-head h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--flap-ink);position:relative;z-index:1}
+/* Halo del punto: se anima con transform y opacity (lo hace la tarjeta gráfica) en vez de box-shadow, que repintaba en cada fotograma */
+.board-head h2::after{content:"";position:absolute;left:-4px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:color-mix(in oklab, var(--flap-ink) 22%, transparent);animation:beacon 2.4s ease-in-out infinite;will-change:transform,opacity;pointer-events:none}
 .board-head span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-@keyframes beacon{50%{box-shadow:0 0 0 7px color-mix(in oklab, var(--flap-ink) 0%, transparent)}}
+@keyframes beacon{50%{transform:scale(1.375);opacity:0}}
 .board th{font-size:.6rem;letter-spacing:.16em;padding:8px 10px}
 .board td{padding:13px 10px;border-top:1px solid rgb(255 255 255 / .06);transition:background-color .2s ease}
 .board tr.go{--acc:var(--ad)}
@@ -390,8 +393,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,tr.go:focus-visible,tex
 .flap i{background:linear-gradient(180deg, color-mix(in oklab,var(--flap) 80%, white 6%) 0 50%, var(--flap) 50% 100%);color:var(--flap-ink);
   font-size:.92rem;padding:3px 6px;border-radius:4px;transform-origin:50% 50%;backface-visibility:hidden}
 .flap i.spin{animation:flapTick 55ms linear}
+.flap i.spin2{animation:flapTick2 55ms linear}
 .flap i.land{animation:flapLand .32s var(--ease-out)}
 @keyframes flapTick{from{transform:rotateX(70deg);filter:brightness(.7)}to{transform:rotateX(0)}}
+@keyframes flapTick2{from{transform:rotateX(70deg);filter:brightness(.7)}to{transform:rotateX(0)}}
 @keyframes flapLand{0%{transform:rotateX(80deg);filter:brightness(.6)}100%{transform:rotateX(0);filter:none}}
 .board .chip{font-size:.6rem;letter-spacing:.12em;padding:4px 9px;border-radius:999px;font-weight:600}
 .chip.listo{background:rgb(98 213 159 / .14);color:#86E6B7;box-shadow:inset 0 0 0 1px rgb(98 213 159 / .28)}
@@ -804,18 +809,38 @@ let flapHecho=false;
 function flapShuffle(root){
   if(flapHecho || reduceMotion()) return; flapHecho=true;
   const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  // Un solo temporizador para todas las letras (antes, uno por letra con un reflow forzado en cada paso).
+  // Para reiniciar la animación sin reflow se alterna entre dos clases con la misma animación (spin / spin2).
+  const items=[];
   root.querySelectorAll('.flap i').forEach(el=>{
     const fin=el.textContent; if(!fin.trim()) return;
     const tr=el.closest('tr'); const r=tr? Number(tr.style.getPropertyValue('--r'))||0 : 0;
     const k=Number(el.style.getPropertyValue('--i'))||0;
-    const digits=/\d/.test(fin); const pool=digits?'0123456789':CH;
-    let n=0; const steps=5+r+k*2;
+    const pool=/\d/.test(fin)?'0123456789':CH;
+    items.push({el, fin, pool, n:0, steps:5+r+k*2, start:380+r*45, odd:false});
     el.textContent=pool[Math.random()*pool.length|0];
-    const tick=()=>{ n++; el.classList.remove('spin','land'); void el.offsetWidth;
-      if(n>=steps){ el.textContent=fin; el.classList.add('land'); return; }
-      el.textContent=pool[Math.random()*pool.length|0]; el.classList.add('spin'); setTimeout(tick,58); };
-    setTimeout(tick, 380 + r*45);
   });
+  if(!items.length) return;
+  let t0=0, last=0;
+  const frame=t=>{
+    if(!t0) t0=last=t;
+    if(t-last>=58 || t===t0){ last=t; const el0=t-t0; let vivos=0;
+      for(const x of items){ if(x.done){ continue; } vivos++; if(el0<x.start) continue;
+        x.n++; x.el.classList.remove('spin','spin2','land');
+        if(x.n>=x.steps){ x.el.textContent=x.fin; x.el.classList.add('land'); x.done=true; continue; }
+        x.el.textContent=x.pool[Math.random()*x.pool.length|0]; x.odd=!x.odd; x.el.classList.add(x.odd?'spin':'spin2'); }
+      if(!vivos) return; }
+    requestAnimationFrame(frame);
+  };
+  // Si está la pantalla de carga, el tablero empieza a girar cuando se va (antes giraba oculto detrás de ella).
+  const ir=()=>requestAnimationFrame(frame);
+  const ci=document.getElementById('ci');
+  const fuera=()=>!ci.isConnected || ci.classList.contains('ci-out');
+  if(ci && !fuera()){
+    const mo=new MutationObserver(()=>{ if(fuera()){ mo.disconnect(); clearTimeout(tope); ir(); } });
+    mo.observe(document.body,{childList:true}); mo.observe(ci,{attributes:true, attributeFilter:['class']});
+    const tope=setTimeout(()=>{ mo.disconnect(); ir(); }, 6000);
+  } else ir();
 }
 function countUp(node, target, dec=1){ if(!node || reduceMotion()) return; const fin=node.textContent; const t0=performance.now(), D=900;
   const f=t=>{ const p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,4); node.textContent=p<1? (target*e).toFixed(dec).replace('.',',') : fin; if(p<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
