@@ -1207,12 +1207,13 @@ function dudaCtxTexto(){
 function dudasPanel(){
   let p=$('#dudas'); if(p) return p;
   p=document.createElement('aside'); p.id='dudas'; p.className='dudas'; p.hidden=true; p.setAttribute('aria-label','Dudas con Claude');
-  p.innerHTML=`<header><div><b>Dudas</b><small>Pregunta sin salir de Cleared. La conversación se guarda.</small></div><div><button class="x" data-a="nuevo" title="Empezar conversación nueva" aria-label="Conversación nueva" style="font-size:.85rem">Nueva</button><button class="x" data-a="clave" title="Cambiar o borrar la clave de Gemini" style="font-size:.85rem" hidden>Clave</button><button class="x" data-a="cerrar" aria-label="Cerrar">×</button></div></header>
+  p.innerHTML=`<header><div><b>Dudas</b><small>Pregunta sin salir de Cleared. La conversación se guarda.</small></div><div><button class="x" data-a="nuevo" title="Empezar conversación nueva" aria-label="Conversación nueva" style="font-size:.85rem">Nueva</button><button class="x" data-a="copiar" title="Copiar tu clave de Gemini" style="font-size:.85rem" hidden>Copiar clave</button><button class="x" data-a="clave" title="Cambiar o borrar la clave de Gemini" style="font-size:.85rem" hidden>Clave</button><button class="x" data-a="cerrar" aria-label="Cerrar">×</button></div></header>
     <div class="ctx"></div><div class="msgs" role="log" aria-live="polite"></div>
     <form><textarea rows="1" placeholder="Escribe tu duda…" aria-label="Tu duda"></textarea><button class="btn primary" type="submit">Enviar</button></form>`;
   document.body.appendChild(p);
   p.querySelector('[data-a=cerrar]').onclick=()=>cerrarDudas();
   p.querySelector('[data-a=clave]').onclick=()=>{ if(confirmClave()) pintarChat(); };
+  p.querySelector('[data-a=copiar]').onclick=async e=>{ const b=e.currentTarget; let ok=false; try{ await navigator.clipboard.writeText(gKey()); ok=true; }catch(err){ const t=document.createElement('textarea'); t.value=gKey(); document.body.appendChild(t); t.select(); try{ ok=document.execCommand('copy'); }catch(x){} t.remove(); } b.textContent= ok? '¡Copiada!' : 'No se pudo'; setTimeout(()=>b.textContent='Copiar clave',2000); };
   p.querySelector('[data-a=nuevo]').onclick=()=>{ chatCtl?.abort(); CHAT.length=0; guardarChat(); pintarChat(); };
   const ta=p.querySelector('textarea'), f=p.querySelector('form');
   ta.oninput=()=>{ ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,120)+'px'; };
@@ -1230,6 +1231,7 @@ function pintarChat(){
   const p=$('#dudas'); if(!p) return; const box=p.querySelector('.msgs');
   pintarCtx();
   p.querySelector('[data-a=clave]').hidden = !!SAMPLE || !gKey();
+  p.querySelector('[data-a=copiar]').hidden = !!SAMPLE || !gKey();
   if(!iaOK()){ p.querySelector('form').hidden=true; box.innerHTML=`<div class="nope"><b>Para usar el chat en esta web, conecta una IA gratis (Gemini de Google):</b>
       <ol style="margin:8px 0 10px 18px;padding:0"><li>Entra en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</li><li>Pulsa <b>Create API key</b> y copia la clave.</li><li>Pégala aquí y pulsa Guardar.</li></ol>
       <div class="row" style="gap:6px"><input type="password" id="gkIn" placeholder="Pega tu clave (AIza…)" autocomplete="off" style="flex:1;min-width:0;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)"><button class="btn primary" type="button" id="gkOk" style="padding:8px 14px">Guardar</button></div>
