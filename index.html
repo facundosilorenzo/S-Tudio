@@ -605,12 +605,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,tr.go:focus-visible,tex
 .dudas form .btn{padding:8px 14px;align-self:flex-end}
 .dudas .nope{padding:16px 14px;font-size:.92rem;line-height:1.5}
 .dudas .nope a{color:var(--acc)}
-.dudas-fab{position:fixed;right:18px;bottom:18px;z-index:59;display:flex;align-items:center;gap:8px;padding:11px 16px 11px 13px;border:0;border-radius:999px;background:var(--ink);color:var(--surface);font:inherit;font-weight:600;font-size:.92rem;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s var(--ease-out,ease)}
-.dudas-fab:hover{transform:translateY(-2px)}
-.dudas-fab svg{width:20px;height:20px;flex-shrink:0}
+.dudas-fab{position:fixed;right:20px;bottom:20px;z-index:59;display:flex;align-items:center;gap:11px;padding:6px 18px 6px 6px;border:1px solid rgba(255,194,71,.3);border-radius:999px;background:var(--board);color:var(--board-ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 30px -10px rgba(8,16,12,.6),0 2px 6px rgba(8,16,12,.22);transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out),border-color .3s;animation:fabIn .6s var(--ease-out) both}
+.dudas-fab:hover{transform:translateY(-3px);border-color:rgba(255,194,71,.65);box-shadow:0 18px 36px -12px rgba(8,16,12,.65),0 3px 8px rgba(8,16,12,.25)}
+.dudas-fab:active{transform:translateY(-1px) scale(.98)}
+.dudas-fab:focus-visible{outline:2px solid var(--flap-ink);outline-offset:3px}
+.dudas-fab .ic{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--flap-ink);color:var(--board);display:grid;place-items:center;transition:transform .4s var(--ease-out)}
+.dudas-fab:hover .ic{transform:rotate(-10deg) scale(1.06)}
+.dudas-fab svg{width:21px;height:21px}
+.dudas-fab .tx{display:flex;flex-direction:column;gap:3px;line-height:1}
+.dudas-fab .tx b{font-family:var(--f-display);font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+.dudas-fab .tx small{font-family:var(--f-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--board-dim)}
+@keyframes fabIn{from{opacity:0;transform:translateY(16px) scale(.9)}}
 body.dudas-open .dudas-fab{display:none}
 @media print{.dudas-fab,.dudas{display:none!important}}
-@media (max-width:560px){.dudas-fab{right:12px;bottom:12px;padding:12px}.dudas-fab span{display:none}}
+@media (max-width:560px){.dudas-fab{right:14px;bottom:14px;padding:5px}.dudas-fab .tx{display:none}.dudas-fab .ic{width:46px;height:46px}}
+@media (prefers-reduced-motion:reduce){.dudas-fab,.dudas-fab .ic{animation:none;transition:none}}
 @media (max-width:560px){.dudas{right:0;left:0;bottom:0;width:100%;height:62dvh;border-radius:var(--r) var(--r) 0 0;border-bottom:0}}
 </style>
 <style>
@@ -1238,7 +1247,7 @@ function confirmClave(){ try{ localStorage.removeItem(GKEY); }catch(e){} return 
 function cerrarDudas(){ const p=$('#dudas'); if(p) p.hidden=true; document.body.classList.remove('dudas-open'); }
 // Isla flotante: abre el chat desde cualquier pantalla (inicio, temas, tarjetas, tests, simulacro…)
 (function(){ const b=document.createElement('button'); b.type='button'; b.className='dudas-fab'; b.setAttribute('aria-label','Abrir chat de dudas con IA');
-  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1v.5"/><path d="M12 16.5h.01"/></svg><span>¿Dudas?</span>';
+  b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M12 7.2l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1z" fill="currentColor" stroke-width="1.2"/></svg></span><span class="tx"><b>¿Dudas?</b><small>Pregunta a la IA</small></span>';
   b.onclick=()=>abrirDudas(); document.body.appendChild(b); })();
 function abrirDudas(){ const p=dudasPanel(); p.hidden=false; document.body.classList.add('dudas-open'); pintarChat(); if(iaOK()) setTimeout(()=>p.querySelector('textarea').focus(),30); }
 async function preguntarDuda(texto){
